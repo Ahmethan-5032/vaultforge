@@ -1,0 +1,33 @@
+<svg width="720" height="520" viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shell" x1="135" y1="44" x2="597" y2="473" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22D3EE"/>
+      <stop offset="0.55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="core" x1="250" y1="138" x2="470" y2="378" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#93C5FD" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="glow" x="0" y="0" width="720" height="520" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="22" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.2 0 0 0 0 0.7 0 0 0 0 1 0 0 0 0.42 0"/>
+      <feBlend in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="720" height="520" rx="48" fill="url(#shell)" fill-opacity="0.08"/>
+  <g filter="url(#glow)">
+    <path d="M360 71C457.202 71 536 149.798 536 247C536 344.202 457.202 423 360 423C262.798 423 184 344.202 184 247C184 149.798 262.798 71 360 71Z" fill="url(#shell)" fill-opacity="0.22" stroke="url(#shell)" stroke-width="2"/>
+    <path d="M256 234C256 176.563 302.563 130 360 130C417.437 130 464 176.563 464 234V266H430V234C430 195.34 398.66 164 360 164C321.34 164 290 195.34 290 234V266H256V234Z" fill="url(#core)"/>
+    <rect x="232" y="244" width="256" height="166" rx="36" fill="#0F172A" fill-opacity="0.82" stroke="#67E8F9" stroke-opacity="0.58" stroke-width="2"/>
+    <circle cx="360" cy="314" r="34" fill="url(#shell)"/>
+    <rect x="350" y="342" width="20" height="34" rx="10" fill="#E0F2FE"/>
+  </g>
+  <g opacity="0.74">
+    <circle cx="146" cy="117" r="5" fill="#67E8F9"/>
+    <circle cx="570" cy="132" r="4" fill="#C4B5FD"/>
+    <circle cx="595" cy="374" r="6" fill="#38BDF8"/>
+    <circle cx="126" cy="380" r="4" fill="#A78BFA"/>
+    <path d="M146 117L236 176M570 132L464 194M595 374L488 336M126 380L232 336" stroke="#93C5FD" stroke-opacity="0.45"/>
+  </g>
+</svg>
