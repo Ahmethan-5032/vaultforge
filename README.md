@@ -1,132 +1,116 @@
-# VaultForge — Masaüstü Parola Yöneticisi ve Güvenli Kasa
+# VaultForge — Secure Desktop Password Manager
 
-VaultForge, Rust + Tauri + Svelte kullanılarak geliştirilmiş yerel çalışan, modern arayüzlü bir parola yöneticisi/güvenli kasa uygulamasıdır. Hassas kayıtlar SQLite içinde düz metin saklanmaz; kayıt gövdesi JSON olarak AES-256-GCM ile şifrelenir. Ana parola Argon2id ile doğrulanır ve aynı paroladan türetilen 256-bit anahtar yalnızca kasa açıkken bellekte tutulur.
+VaultForge, Rust, Tauri ve Svelte ile geliştirilmiş yerel çalışan modern bir masaüstü parola yöneticisi ve güvenli kasa uygulamasıdır.
 
-> Güvenlik notu: Hiçbir yazılım “asla kırılamaz” değildir. Bu proje güçlü güvenlik katmanları, iyi pratikler ve açık tehdit modeliyle tasarlanmış CV/portföy seviyesinde ciddi bir uygulamadır. Gerçek üretim kullanımı için bağımsız güvenlik denetimi, kriptografi incelemesi ve platform bazlı hardening gerekir.
+Uygulama; parolaları, API anahtarlarını, güvenli notları ve hassas bilgileri yerel SQLite veritabanında saklar. Ancak hassas kayıtlar veritabanına düz metin olarak yazılmaz. Her kayıt, JSON formatına dönüştürülür ve AES-256-GCM ile şifrelenmiş şekilde saklanır.
 
-## Teknoloji yığını
+Ana parola sistemi Argon2id ile korunur. Kullanıcının ana parolası hiçbir zaman düz metin olarak veritabanına kaydedilmez. Kasa açıldığında ana paroladan türetilen 256-bit şifreleme anahtarı yalnızca geçici olarak bellekte tutulur ve kasa kilitlendiğinde bellekten temizlenir.
 
-- Rust
-- Tauri v2
-- SQLite / rusqlite
-- AES-256-GCM
-- Argon2id
-- TypeScript
-- Svelte 5
-- Vite
+> **Security Notice**  
+> Hiçbir yazılım mutlak anlamda “kırılamaz” değildir. VaultForge; güçlü kriptografik yöntemler, yerel veri saklama, ana parola doğrulama, kayıt bazlı şifreleme ve açık tehdit modeliyle tasarlanmış ciddi bir CV/portföy projesidir. Gerçek üretim kullanımı için bağımsız güvenlik denetimi, kriptografi incelemesi ve platform bazlı ek güvenlik kontrolleri gerekir.
 
-## 0.2.0 ile eklenenler
+---
+
+## Features
+
+### Core Vault Features
+
+- Master password authentication
+- Local encrypted vault
+- SQLite-based local storage
+- AES-256-GCM encrypted record payloads
+- Argon2id password hashing
+- Password, API key, secure note and server credential storage
+- Record creation, update and deletion
+- Favorite records
+- Blackbox vault grouping
+- Search and filtering
+- Password rotation tracking
+- Automatic vault lock
+- Clipboard cleanup after copying sensitive data
+
+### Password Tools
+
+- Built-in password generator
+- Automatic strong password suggestion
+- One-click password fill
+- Animated password insertion effect
+- Password visibility toggle
+- Password strength scoring
+- Weak password detection
+- Reused password detection
+- Expired password detection
+
+### Security Center
+
+- Vault health overview
+- Average password score
+- Weak password counter
+- Reused password counter
+- Expired record counter
+- Audit log for important security events
+- Master password change
+- Full vault re-encryption after master password change
+- Encrypted JSON backup export
+- SQLite WAL cleanup and database compaction
 
 ### UI / UX
 
-- Tamamen yenilenmiş cam efekti/glassmorphism arayüz
-- Akıcı geçişler, parlayan aksiyon butonları, yumuşak kart animasyonları
-- Koyu/açık tema desteği
-- Türkçe/İngilizce arayüz seçimi
-- Sol navigasyon: Kasa / Güvenlik / Ayarlar
-- Arama ve filtreleme: tüm kayıtlar, favoriler, zayıf kayıtlar, süresi geçmiş kayıtlar
-- Güvenlik skoru halkaları ve istatistik kartları
-- SVG tabanlı özel kasa görseli
-- Mobil ve küçük ekranlara uyumlu responsive yapı
-- Hareket hassasiyeti olan kullanıcılar için `prefers-reduced-motion` desteği
+- Modern command-center interface
+- Dark and light theme support
+- Turkish and English interface support
+- Aurora and mesh background animations
+- Smooth card transitions
+- Glassmorphism-based visual design
+- Responsive layout
+- Reduced motion support with `prefers-reduced-motion`
+- Keyboard shortcuts:
+  - `Ctrl + L` — Lock vault
+  - `Ctrl + N` — New record
 
-### Yeni uygulama özellikleri
+---
 
-- Favori kayıt işaretleme
-- Parola rotasyon tarihi / süresi geçmiş kayıt uyarısı
-- Güvenlik merkezi
-- Ortalama parola skoru, zayıf parola sayısı, tekrar kullanılan parola sayısı
-- Denetim günlüğü: kilit açma, hatalı giriş, kayıt oluşturma/güncelleme/silme, yedek alma
-- Ana parola değiştirme ve tüm kayıtları yeni anahtarla yeniden şifreleme
-- Şifreli JSON yedek üretme
-- SQLite WAL temizleme ve veritabanı sıkıştırma
-- Gizli alanı 30 saniye sonra otomatik gizleme
-- Clipboard temizleme
-- Klavye kısayolları: `Ctrl+L` kilitleme, `Ctrl+N` yeni kayıt
+## Tech Stack
 
-## Kurulum
+| Layer | Technology |
+|---|---|
+| Desktop Framework | Tauri v2 |
+| Backend | Rust |
+| Frontend | Svelte 5 |
+| Language | TypeScript |
+| Database | SQLite / rusqlite |
+| Encryption | AES-256-GCM |
+| Password Hashing | Argon2id |
+| Build Tool | Vite |
 
-Gerekenler:
+---
 
-- Node.js 20+
-- Rust stable toolchain
-- Windows kullanıyorsan Microsoft WebView2 Runtime
-
-```bash
-npm install
-npm run tauri dev
-```
-
-Üretim paketi almak için:
-
-```bash
-npm run tauri build
-```
-
-## Proje yapısı
+## Project Structure
 
 ```text
 vaultforge/
-├─ src/                    # Svelte + TypeScript arayüzü
-│  ├─ assets/              # SVG görseller
-│  ├─ lib/                 # API ve tipler
-│  ├─ App.svelte           # Ana uygulama arayüzü
-│  └─ app.css              # Tema, animasyon, responsive UI
+├─ src/                    # Svelte + TypeScript frontend
+│  ├─ assets/              # SVG assets and visuals
+│  ├─ lib/                 # API layer and shared types
+│  ├─ App.svelte           # Main application interface
+│  └─ app.css              # Theme, animations and responsive UI
+│
 ├─ src-tauri/              # Rust + Tauri backend
-│  ├─ src/lib.rs           # SQLite, şifreleme, Argon2, güvenlik komutları
-│  ├─ src/main.rs
-│  ├─ Cargo.toml
-│  └─ tauri.conf.json
+│  ├─ src/lib.rs           # SQLite, encryption, Argon2 and Tauri commands
+│  ├─ src/main.rs          # Tauri entry point
+│  ├─ Cargo.toml           # Rust dependencies
+│  └─ tauri.conf.json      # Tauri configuration
+│
 ├─ docs/
 │  ├─ ARCHITECTURE.md
 │  ├─ CV_NOTES.md
+│  ├─ ROADMAP.md
 │  ├─ SECURITY_CHECKLIST.md
 │  ├─ THREAT_MODEL.md
-│  └─ UI_UX_NOTES.md
+│  ├─ UI_UX_NOTES.md
+│  ├─ V0_3_FEATURES.md
+│  └─ V0_4_UI_REDESIGN.md
+│
+├─ package.json
+├─ vite.config.ts
 └─ README.md
-```
-
-## Güvenlik modeli
-
-- Ana parola veritabanına düz metin olarak yazılmaz.
-- Ana parola doğrulaması Argon2id PHC hash ile yapılır.
-- Şifreleme anahtarı Argon2id ile ana paroladan ve ayrı rastgele salt değerinden türetilir.
-- Her kayıt için ayrı 96-bit nonce üretilir.
-- Kayıt gövdesi JSON olarak AES-256-GCM ile şifrelenir.
-- AES-GCM hem gizlilik hem bütünlük sağlar.
-- Kasa kilitlenince bellekteki anahtar zeroize edilir.
-- Ana parola değişince tüm kayıtlar yeni anahtarla yeniden şifrelenir.
-- Şifreli yedek düz metin parola içermez; yine de offline brute-force riskinden dolayı özel tutulmalıdır.
-
-## CV cümlesi
-
-Rust, Tauri ve Svelte kullanarak AES-256-GCM kayıt şifrelemeli, Argon2id ana parola doğrulamalı, yerel SQLite üzerinde çalışan, çok dilli ve tema destekli masaüstü parola yöneticisi geliştirdim.
-
-## v0.3.0 Premium UX Update
-
-Bu sürümde arayüz ve kullanıcı deneyimi genişletildi:
-
-- Otomatik önerilen güçlü parola kartı
-- Parolayı animasyonlu şekilde input alanına yazdırma
-- Kara kutu kasaları ve kasa bazlı filtreleme
-- Hamburger özellik menüsü
-- Gizlilik modu
-- Hızlı kayıt şablonları
-- Rotasyon planlayıcı
-- Daha yoğun animasyon, parçacık alanı ve premium glass UI
-
-Frontend doğrulama:
-
-```bash
-npx svelte-check --tsconfig ./tsconfig.json
-npm run build
-```
-
-Bu ortamda Rust/Cargo bulunmadığı için Tauri binary derlemesi burada çalıştırılamadı; frontend build ve Svelte tip kontrolü başarıyla geçmiştir.
-
-
-## v0.4.0 UI/UX Redesign
-
-Bu sürümde önceki arayüz tamamen kaldırıldı ve sıfırdan yeni bir komut merkezi arayüzü kuruldu. Yeni sürüm; üst navigasyon, aurora/mesh arka plan animasyonları, daha akıcı kart geçişleri, otomatik parola önerisi popover'ı, typewriter parola doldurma efekti, yeni güvenlik kokpiti ve daha sade kayıt akışı içerir.
-
-Detaylar için: `docs/V0_4_UI_REDESIGN.md`
